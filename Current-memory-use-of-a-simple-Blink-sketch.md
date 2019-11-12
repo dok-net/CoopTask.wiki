@@ -76,7 +76,7 @@ CoopTask adds:
 Program size: 55352
 Minimum Memory Usage: 440
 ```
-Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, while CoopTask is heavily based on that.
+Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, while CoopTask is heavily based on the task and scheduler API of FreeRTOS, which was required by the ESP32 Arduino core maintainers.
 
 ## The code
 ```cpp
