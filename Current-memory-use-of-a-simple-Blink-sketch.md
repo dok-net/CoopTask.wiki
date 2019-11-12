@@ -57,6 +57,27 @@ Program size: 4582
 Minimum Memory Usage: 152
 ```
 
+## ESP32
+
+blink sketch
+```
+Program size: 207,753 bytes (used 16% of a 1,310,720 byte maximum) (4.42 secs)
+Minimum Memory Usage: 15228 bytes (5% of a 327680 byte maximum)
+```
+ 
+using CoopTask
+```
+Program size: 263,105 bytes (used 20% of a 1,310,720 byte maximum) (31.14 secs)
+Minimum Memory Usage: 15668 bytes (5% of a 327680 byte maximum)
+```
+
+CoopTask adds:
+```
+Program size: 55352
+Minimum Memory Usage: 440
+```
+Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, while CoopTask is heavily based on that.
+
 ## The code
 ```cpp
 /*
