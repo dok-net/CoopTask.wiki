@@ -56,3 +56,50 @@ CoopTask adds:
 Program size: 4582
 Minimum Memory Usage: 152
 ```
+
+## The code
+```cpp
+/*
+    Name:       CoopMemoryTest.ino
+    Created:	2019-11-12 13:14:04
+*/
+
+#define USECOOPTASK
+
+#ifdef USECOOPTASK
+#include <CoopTaskBase.h>
+#include <CoopTask.h>
+#include <CoopSemaphore.h>
+#include <CoopMutex.h>
+#include <BasicCoopTask.h>
+#endif
+
+void blink()
+{
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(100);
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(100);
+}
+
+void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+#ifdef USECOOPTASK
+#ifdef ESP8266
+    CoopTaskBase::useBuiltinScheduler();
+#endif
+    createCoopTask("blink", []() { for (;;) blink(); return 0; });
+#endif
+}
+
+// Add the main program code into the continuous loop() function
+void loop()
+{
+#ifndef USECOOPTASK
+    blink();
+#elif !defined(ESP8266)
+    runCoopTasks([](const CoopTaskBase* const) {});
+#endif
+}
+```
