@@ -61,14 +61,20 @@ Minimum Memory Usage: 152
 
 blink sketch
 ```
-Program size: 207,753 bytes (used 16% of a 1,310,720 byte maximum) (4.42 secs)
+Program size: 207,753 bytes (used 16% of a 1,310,720 byte maximum) (24.62 secs)
 Minimum Memory Usage: 15228 bytes (5% of a 327680 byte maximum)
 ```
  
 using CoopTask
 ```
-Program size: 263,105 bytes (used 20% of a 1,310,720 byte maximum) (31.14 secs)
+Program size: 263,105 bytes (used 20% of a 1,310,720 byte maximum) (9.77 secs)
 Minimum Memory Usage: 15668 bytes (5% of a 327680 byte maximum)
+```
+
+using CoopTask with local patch to delay()
+```
+Program size: 262,361 bytes (used 20% of a 1,310,720 byte maximum) (5.27 secs)
+Minimum Memory Usage: 15660 bytes (5% of a 327680 byte maximum)
 ```
 
 CoopTask adds:
