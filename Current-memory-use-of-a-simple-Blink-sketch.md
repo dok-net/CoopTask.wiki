@@ -1,0 +1,58 @@
+## ESP8266
+
+blink sketch
+```
+Executable segment sizes
+IROM   *: 228344          - code in flash         (default or ICACHE_FLASH_ATTR)
+IRAM   *: 26564   \ 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...)
+DATA   *: 1236  )         - initialized variables (global, static) in RAM\HEAP
+RODATA *: 1520  ) \ 81920 - constants             (global, static) in RAM\HEAP
+BSS    *: 24896 )         - zeroed variables      (global, static) in RAM\HEAP
+Program size: 257,664 bytes (used 25% of a 1,044,464 byte maximum) (2.47 secs)
+Minimum Memory Usage: 27652 bytes (34% of a 81920 byte maximum)
+``` 
+ 
+using CoopTask
+```
+Executable segment sizes
+IROM   *: 237884          - code in flash         (default or ICACHE_FLASH_ATTR)
+IRAM   *: 26900   \ 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...)
+DATA   *: 1244  )         - initialized variables (global, static) in RAM\HEAP
+RODATA *: 1644  ) \ 81920 - constants             (global, static) in RAM\HEAP
+BSS    *: 25176 )         - zeroed variables      (global, static) in RAM\HEAP
+Program size: 267,672 bytes (used 26% of a 1,044,464 byte maximum) (3.09 secs)
+Minimum Memory Usage: 28064 bytes (34% of a 81920 byte maximum)
+```
+
+CoopTask adds:
+```
+IROM: 9540
+IRAM: 336
+DATA: 8
+RODATA: 124
+BSS: 280
+Program size: 10,008
+Minimum Memory Usage: 412
+```
+
+## ATmega328P
+
+blink sketch
+```
+Compiling 'CoopMemoryTest' for 'ATmega328P (3.3V, 8 MHz) (Arduino Pro or Pro Mini)'
+Program size: 928 bytes (used 3% of a 30,720 byte maximum) (1.09 secs)
+Minimum Memory Usage: 9 bytes (0% of a 2048 byte maximum)
+```
+ 
+using CoopTask
+```
+Compiling 'CoopMemoryTest' for 'ATmega328P (3.3V, 8 MHz) (Arduino Pro or Pro Mini)'
+Program size: 5,510 bytes (used 18% of a 30,720 byte maximum) (0.97 secs)
+Minimum Memory Usage: 161 bytes (8% of a 2048 byte maximum)
+```
+
+CoopTask adds:
+```
+Program size: 4582
+Minimum Memory Usage: 152
+```
