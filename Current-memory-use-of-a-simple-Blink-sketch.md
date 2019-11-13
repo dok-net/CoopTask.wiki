@@ -15,23 +15,23 @@ Minimum Memory Usage: 27972 bytes (34% of a 81920 byte maximum)
 using CoopTask
 ```
 Executable segment sizes
-IROM   *: 237692          - code in flash         (default or ICACHE_FLASH_ATTR)
+IROM   *: 237996          - code in flash         (default or ICACHE_FLASH_ATTR)
 IRAM   *: 26900   \ 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...)
 DATA   *: 1244  )         - initialized variables (global, static) in RAM\HEAP
 RODATA *: 1652  ) \ 81920 - constants             (global, static) in RAM\HEAP
 BSS    *: 25504 )         - zeroed variables      (global, static) in RAM\HEAP
-Program size: 267,488 bytes (used 26% of a 1,044,464 byte maximum) (30.84 secs)
-Minimum Memory Usage: 28400 bytes (35% of a 81920 byte maximum)
+Program size: 267,792 bytes (used 26% of a 1,044,464 byte maximum) (5.27 secs)
+Minimum Memory Usage: 28400 bytes (35% of a 81920 byte maximum) 
 ```
 
 CoopTask adds:
 ```
-IROM: 9252
+IROM: 9556
 IRAM: 336
 DATA: 8
 RODATA: 124
 BSS: 296
-Program size: 9,720
+Program size: 10,024
 Minimum Memory Usage: 428
 ```
 
@@ -61,33 +61,25 @@ Minimum Memory Usage: 152
 
 blink sketch
 ```
-Program size: 207,753 bytes (used 16% of a 1,310,720 byte maximum) (24.62 secs)
-Minimum Memory Usage: 15228 bytes (5% of a 327680 byte maximum)
+Program size: 259,145 bytes (used 20% of a 1,310,720 byte maximum) (5.01 secs)
+Minimum Memory Usage: 15564 bytes (5% of a 327680 byte maximum)
 ```
  
 using CoopTask
 ```
-Program size: 210,989 bytes (used 16% of a 1,310,720 byte maximum) (5.10 secs)
-Minimum Memory Usage: 15348 bytes (5% of a 327680 byte maximum)
-```
-
-using CoopTask with unofficial local patch to delay()
-```
-Program size: 210,261 bytes (used 16% of a 1,310,720 byte maximum) (8.91 secs)
-Minimum Memory Usage: 15340 bytes (5% of a 327680 byte maximum)
+Program size: 263,105 bytes (used 20% of a 1,310,720 byte maximum) (5.81 secs)
+Minimum Memory Usage: 15668 bytes (5% of a 327680 byte maximum)
 ```
 
 CoopTask adds:
 ```
-Program size: 3236
-Minimum Memory Usage: 120
+Program size: 3,960
+Minimum Memory Usage: 104
 ```
-Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, while CoopTask is heavily based on the task and scheduler API of FreeRTOS, which was required by the ESP32 Arduino core maintainers.
 
 ## The code
 ```cpp
 /*
-    Name:       CoopMemoryTest.ino
     Created:	2019-11-12 13:14:04
 */
 
@@ -100,6 +92,10 @@ Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, 
 #include <CoopMutex.h>
 #include <BasicCoopTask.h>
 #endif
+
+#if defined(ESP32) || defined(ESP8266)
+#include <functional>
+#endif // defined(ESP32) || defined(ESP8266)
 
 void blink()
 {
@@ -120,13 +116,24 @@ void setup()
 #endif
 }
 
-// Add the main program code into the continuous loop() function
+// std::function on ESP32 needs over 50K program size alone - level playing field for the demonstration:
+#if !defined(USECOOPTASK) && defined(ESP32)
+std::function<void()> dummyFunction = []() {};
+#endif // !defined(USECOOPTASK) && defined(ESP32)
+
+#if defined(USECOOPTASK) && !defined(ESP8266)
+auto reaper = [](const CoopTaskBase* const) {};
+#endif // defined(USECOOPTASK) && !defined(ESP8266)
+
 void loop()
 {
 #ifndef USECOOPTASK
     blink();
+#ifdef ESP32
+    dummyFunction();
+#endif // ESP32
 #elif !defined(ESP8266)
-    runCoopTasks([](const CoopTaskBase* const) {});
+    runCoopTasks(reaper);
 #endif
 }
 ```
