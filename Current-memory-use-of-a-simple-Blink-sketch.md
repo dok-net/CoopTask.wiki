@@ -3,36 +3,36 @@
 blink sketch
 ```
 Executable segment sizes
-IROM   *: 228344          - code in flash         (default or ICACHE_FLASH_ATTR)
+IROM   *: 228440          - code in flash         (default or ICACHE_FLASH_ATTR)
 IRAM   *: 26564   \ 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...)
 DATA   *: 1236  )         - initialized variables (global, static) in RAM\HEAP
-RODATA *: 1520  ) \ 81920 - constants             (global, static) in RAM\HEAP
-BSS    *: 24896 )         - zeroed variables      (global, static) in RAM\HEAP
-Program size: 257,664 bytes (used 25% of a 1,044,464 byte maximum) (2.47 secs)
-Minimum Memory Usage: 27652 bytes (34% of a 81920 byte maximum)
+RODATA *: 1528  ) \ 81920 - constants             (global, static) in RAM\HEAP
+BSS    *: 25208 )         - zeroed variables      (global, static) in RAM\HEAP
+Program size: 257,768 bytes (used 25% of a 1,044,464 byte maximum) (2.45 secs)
+Minimum Memory Usage: 27972 bytes (34% of a 81920 byte maximum)
 ``` 
  
 using CoopTask
 ```
 Executable segment sizes
-IROM   *: 237884          - code in flash         (default or ICACHE_FLASH_ATTR)
+IROM   *: 237692          - code in flash         (default or ICACHE_FLASH_ATTR)
 IRAM   *: 26900   \ 32768 - code in IRAM          (ICACHE_RAM_ATTR, ISRs...)
 DATA   *: 1244  )         - initialized variables (global, static) in RAM\HEAP
-RODATA *: 1644  ) \ 81920 - constants             (global, static) in RAM\HEAP
-BSS    *: 25176 )         - zeroed variables      (global, static) in RAM\HEAP
-Program size: 267,672 bytes (used 26% of a 1,044,464 byte maximum) (3.09 secs)
-Minimum Memory Usage: 28064 bytes (34% of a 81920 byte maximum)
+RODATA *: 1652  ) \ 81920 - constants             (global, static) in RAM\HEAP
+BSS    *: 25504 )         - zeroed variables      (global, static) in RAM\HEAP
+Program size: 267,488 bytes (used 26% of a 1,044,464 byte maximum) (30.84 secs)
+Minimum Memory Usage: 28400 bytes (35% of a 81920 byte maximum)
 ```
 
 CoopTask adds:
 ```
-IROM: 9540
+IROM: 9252
 IRAM: 336
 DATA: 8
 RODATA: 124
-BSS: 280
-Program size: 10,008
-Minimum Memory Usage: 412
+BSS: 296
+Program size: 9,720
+Minimum Memory Usage: 428
 ```
 
 ## ATmega328P
@@ -67,20 +67,20 @@ Minimum Memory Usage: 15228 bytes (5% of a 327680 byte maximum)
  
 using CoopTask
 ```
-Program size: 263,105 bytes (used 20% of a 1,310,720 byte maximum) (9.77 secs)
-Minimum Memory Usage: 15668 bytes (5% of a 327680 byte maximum)
+Program size: 210,989 bytes (used 16% of a 1,310,720 byte maximum) (5.10 secs)
+Minimum Memory Usage: 15348 bytes (5% of a 327680 byte maximum)
 ```
 
-using CoopTask with local patch to delay()
+using CoopTask with unofficial local patch to delay()
 ```
-Program size: 262,361 bytes (used 20% of a 1,310,720 byte maximum) (5.27 secs)
-Minimum Memory Usage: 15660 bytes (5% of a 327680 byte maximum)
+Program size: 210,261 bytes (used 16% of a 1,310,720 byte maximum) (8.91 secs)
+Minimum Memory Usage: 15340 bytes (5% of a 327680 byte maximum)
 ```
 
 CoopTask adds:
 ```
-Program size: 55352
-Minimum Memory Usage: 440
+Program size: 3236
+Minimum Memory Usage: 120
 ```
 Comment: On ESP32, the simple sketch uses the minimal set of FreeRTOS features, while CoopTask is heavily based on the task and scheduler API of FreeRTOS, which was required by the ESP32 Arduino core maintainers.
 
